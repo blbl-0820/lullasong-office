@@ -142,7 +142,7 @@
   /* ---------- 비서실 토끼 ---------- */
   .rabbit{
     position:absolute;left:43%;top:47%;z-index:2;padding:0;border:0;background:none;
-    width:clamp(30px,8.6%,62px);transform:translate(-50%,-100%);
+    width:clamp(32px,9.2%,66px);transform:translate(-50%,-100%);
     transform-origin:50% 100%;cursor:pointer;touch-action:manipulation;
     -webkit-user-select:none;user-select:none;will-change:left,top;
   }
@@ -801,14 +801,14 @@
     var bubbleEl = document.getElementById("rabbitBubble");
 
     var STOPS = {
-      ktx:       { x: 43, y: 47, say: "KTX 취소표 보는 중…" },
-      housing:   { x: 23, y: 61, say: "청약 확인 중!" },
-      shopping:  { x: 78, y: 52, say: "리뷰 챙기는 중!" },
-      decisions: { x: 42, y: 86, say: "결정만 기다리는 중…" },
-      routine:   { x: 74, y: 82, say: "루틴 챙기는 중!" }
+      ktx:       { x: 43, y: 47, side: "bottom", say: "KTX 취소표 보는 중…" },
+      housing:   { x: 23, y: 61, side: "bottom", say: "청약 확인 중!" },
+      shopping:  { x: 78, y: 52, side: "bottom", say: "리뷰 챙기는 중!" },
+      decisions: { x: 44, y: 86, side: "top",    say: "결정만 기다리는 중…" },
+      routine:   { x: 74, y: 82, side: "bottom", say: "루틴 챙기는 중!" }
     };
     var NODES = {
-      ktx: [43, 47], housing: [23, 61], shopping: [78, 52], decisions: [42, 86], routine: [74, 82],
+      ktx: [43, 47], housing: [23, 61], shopping: [78, 52], decisions: [44, 86], routine: [74, 82],
       c: [47, 55], hA: [35, 60], sA: [60, 57], sB: [70, 54],
       rA: [60, 66], rB: [70, 77], dA: [46, 81], dB: [50, 67]
     };
@@ -892,7 +892,7 @@
       at = zoneId;
       wrap.classList.remove("walking");
       var st = STOPS[zoneId];
-      if (st) say(st.say, "top", 2400);
+      if (st) say(st.say, st.side, 2400);
       window.clearTimeout(departTimer);
       if (reduced) return;
       departTimer = window.setTimeout(nextStop, PAUSE_MIN + Math.random() * PAUSE_VAR);
@@ -900,7 +900,7 @@
 
     function walkTo(zoneId) {
       if (!STOPS[zoneId]) return;
-      if (reduced) { say(STOPS[zoneId].say, "top", 2800); return; }
+      if (reduced) { say(STOPS[zoneId].say, STOPS[zoneId].side, 2800); return; }
       window.clearTimeout(departTimer);
       if (moving && goal === zoneId) return;
       var from = moving ? nearestNode() : at;
@@ -952,7 +952,7 @@
       wrap.classList.add("jump");
       window.setTimeout(function () { wrap.classList.remove("jump"); }, 660);
       var lines = ["💗 지영 님, 부르셨어요?", "💕 여기 있어요!", "🌸 열심히 걷는 중이에요"];
-      say(lines[Math.floor(Math.random() * lines.length)], "top", 1900);
+      say(lines[Math.floor(Math.random() * lines.length)], (STOPS[at] || { side: "top" }).side, 1900);
     }
 
     wrap.addEventListener("click", function (ev) {
