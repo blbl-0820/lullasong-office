@@ -382,8 +382,6 @@
     .map-hint{font-size:11.5px}
   }
   @media (prefers-reduced-motion: reduce){
-    .rabbit .rb-hop,.rabbit.walking .rb-hop,.rabbit.jump .rb-hop{animation:none !important}
-    .rabbit .rb-flip{transition:none}
     .rb-bubble{transition:opacity .01s linear}
   }
   @media (max-width:360px){
@@ -805,9 +803,9 @@
       ADJ[e[1]].push(e[0]);
     });
 
-    var reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-    var SPEED = 9.5;                 // 지도 기준 초당 % 이동
-    var PAUSE_MIN = 2400, PAUSE_VAR = 1200;
+    var reduced = false;
+    var SPEED = 10.5;                // 지도 기준 초당 % 이동
+    var PAUSE_MIN = 1200, PAUSE_VAR = 800;
 
     var pos = { x: STOPS.ktx.x, y: STOPS.ktx.y };
     var queue = [];
@@ -942,7 +940,7 @@
 
     draw();
     window.requestAnimationFrame(tick);
-    if (!reduced) window.setTimeout(function () { arrive("ktx"); }, 900);
+    window.setTimeout(function () { arrive("ktx"); }, 500);
 
     return { goTo: walkTo, cheer: cheer };
   })();
