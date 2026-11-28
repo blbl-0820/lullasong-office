@@ -344,7 +344,7 @@
   <div class="lock-card">
     <div class="lock-emoji">🌸</div>
     <h1>룰라송 비서실</h1>
-    <p class="lock-sub">지영 님 전용 · 비밀번호를 입력해 주세요</p>
+    <p class="lock-sub">비밀번호를 입력해 주세요</p>
     <form id="lockForm" autocomplete="on">
       <div class="lock-field">
         <input id="pw" type="password" inputmode="text" autocomplete="current-password" placeholder="비밀번호" aria-label="비밀번호">
@@ -366,7 +366,7 @@
         <span class="brand-badge">🌸</span>
         <div style="min-width:0">
           <h1>룰라송 비서실</h1>
-          <p id="topSub">지영 님 전용</p>
+          <p id="topSub">비서실 현황판</p>
         </div>
       </div>
       <div class="top-actions">
@@ -387,7 +387,7 @@
     <section class="panel" id="tab-map">
       <div class="card hero">
         <span class="chip">🌸 룰라송 비서실</span>
-        <h2>지영 님, 5개 파트가 대기 중이에요</h2>
+        <h2 id="heroTitle">오늘의 비서실 현황</h2>
         <p>방이나 배지를 눌러 보세요. 파트별 최근 소식과 진행 상황이 바로 열려요.</p>
         <div class="hero-chips" id="heroChips"></div>
       </div>
@@ -567,8 +567,9 @@
     } catch (e) {}
     lockScreen.hidden = true;
     app.hidden = false;
-    document.getElementById("topSub").textContent =
-      (DATA.owner || "지영 님") + " 전용 · " + (DATA.updatedLabel || "");
+    var sub = DATA.owner ? DATA.owner + " 전용" : "비서실 현황판";
+    if (DATA.updatedLabel) sub += " · " + DATA.updatedLabel;
+    document.getElementById("topSub").textContent = sub;
     document.title = "🌸 " + (DATA.title || "룰라송 비서실");
     buildZoneSelect();
     renderMap();
@@ -646,6 +647,8 @@
   function renderHero() {
     var chips = document.getElementById("heroChips");
     chips.innerHTML = "";
+    var ht = document.getElementById("heroTitle");
+    if (ht && DATA.greeting) ht.textContent = DATA.greeting;
     var zones = DATA.zones;
     var live = zones.filter(function (z) { return z.tone === "live"; }).length;
     var wait = zones.filter(function (z) { return z.tone === "wait"; }).length;
