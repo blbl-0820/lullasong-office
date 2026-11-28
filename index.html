@@ -148,14 +148,15 @@
   }
   .rabbit:focus-visible{outline:2px solid var(--pink);outline-offset:3px;border-radius:10px}
   .rabbit .rb-shadow{
-    position:absolute;left:50%;bottom:0;width:72%;height:16%;
-    transform:translateX(-50%) scaleY(.5);border-radius:50%;pointer-events:none;
-    background:radial-gradient(ellipse at 50% 50%,rgba(130,90,102,.3),rgba(130,90,102,0) 70%);
+    position:absolute;left:50%;bottom:-1.5%;width:78%;height:8%;
+    transform:translateX(-50%);border-radius:50%;pointer-events:none;
+    background:radial-gradient(ellipse at 50% 50%,rgba(120,78,92,.42),rgba(120,78,92,.16) 58%,rgba(120,78,92,0) 78%);
+    filter:blur(.6px);
   }
   .rabbit .rb-hop{display:block;position:relative;transform-origin:50% 100%}
   .rabbit .rb-flip{display:block;transform-origin:50% 100%;transition:transform .18s ease}
   .rabbit[data-dir="left"] .rb-flip{transform:scaleX(-1)}
-  .rabbit svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 2px 3px rgba(140,95,110,.18))}
+  .rabbit img{display:block;width:100%;height:auto;-webkit-user-drag:none;filter:drop-shadow(0 3px 4px rgba(140,95,110,.22))}
   .rabbit.walking .rb-hop{animation:rb-hop .5s ease-in-out infinite}
   .rabbit:not(.walking) .rb-hop{animation:rb-breathe 3.4s ease-in-out infinite}
   .rabbit.jump .rb-hop{animation:rb-jump .62s cubic-bezier(.3,.7,.4,1)}
@@ -465,29 +466,7 @@
             <span class="rb-bubble" id="rabbitBubble" aria-hidden="true"></span>
             <span class="rb-hop" aria-hidden="true">
               <span class="rb-flip">
-                <svg viewBox="0 0 84 98" focusable="false">
-                  <!-- 귀 -->
-                  <path d="M43 31 C36 22 32 11 36 5.5 C40 .5 46 8 47.5 20 C48 25 48 29 48.5 32 Z" fill="#f2b3c6" stroke="#e39cb4" stroke-width="1.6" stroke-linejoin="round"/>
-                  <path d="M53 30 C51.5 17 53.5 5 60 4 C66.5 3 66 15 61.5 30 Z" fill="#f9cbd9" stroke="#e39cb4" stroke-width="1.6" stroke-linejoin="round"/>
-                  <path d="M56 27.5 C55 18.5 56.5 9.5 59.5 8.5 C62.5 8 62 18 59.5 26.5 Z" fill="#f2a1bd"/>
-                  <!-- 꼬리 -->
-                  <circle cx="21" cy="70" r="7.4" fill="#fffafd" stroke="#efd0dc" stroke-width="1.5"/>
-                  <!-- 몸통 -->
-                  <ellipse cx="41" cy="74" rx="18" ry="20" fill="#f9cddb" stroke="#e39cb4" stroke-width="1.7"/>
-                  <ellipse cx="44" cy="78" rx="11" ry="12" fill="#fff4f8"/>
-                  <!-- 발 -->
-                  <ellipse cx="34.5" cy="91" rx="8.6" ry="4.8" fill="#f8c3d4" stroke="#e39cb4" stroke-width="1.5"/>
-                  <ellipse cx="47.5" cy="91" rx="8.6" ry="4.8" fill="#f8c3d4" stroke="#e39cb4" stroke-width="1.5"/>
-                  <!-- 얼굴 -->
-                  <circle cx="51" cy="44" r="20.5" fill="#fcd8e3" stroke="#e39cb4" stroke-width="1.7"/>
-                  <ellipse cx="60" cy="51" rx="4.8" ry="3.1" fill="#f6a4bf" opacity=".8"/>
-                  <ellipse cx="55" cy="41.5" rx="2.5" ry="3.1" fill="#5a4550"/>
-                  <ellipse cx="63.5" cy="41.5" rx="2.1" ry="2.8" fill="#6b535e"/>
-                  <circle cx="55.8" cy="40.3" r="1" fill="#fff"/>
-                  <circle cx="64.2" cy="40.4" r=".8" fill="#fff"/>
-                  <path d="M64 47.5 l4 1.3 -2.8 2.3 z" fill="#e07c9b" stroke="#e07c9b" stroke-width=".6" stroke-linejoin="round"/>
-                  <path d="M63.5 51.6 q1.8 2.3 3.8 .6" fill="none" stroke="#cf829a" stroke-width="1.2" stroke-linecap="round"/>
-                </svg>
+                <img src="rabbit.png?v=20261128" alt="" width="127" height="208" decoding="async" draggable="false">
               </span>
             </span>
           </button>
