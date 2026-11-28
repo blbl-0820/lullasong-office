@@ -148,15 +148,15 @@
   }
   .rabbit:focus-visible{outline:2px solid var(--pink);outline-offset:3px;border-radius:10px}
   .rabbit .rb-shadow{
-    position:absolute;left:50%;bottom:-1.5%;width:78%;height:8%;
+    position:absolute;left:50%;bottom:1%;width:66%;height:7%;
     transform:translateX(-50%);border-radius:50%;pointer-events:none;
-    background:radial-gradient(ellipse at 50% 50%,rgba(120,78,92,.42),rgba(120,78,92,.16) 58%,rgba(120,78,92,0) 78%);
-    filter:blur(.6px);
+    background:radial-gradient(ellipse at 50% 50%,rgba(118,76,90,.36),rgba(118,76,90,.14) 56%,rgba(118,76,90,0) 78%);
+    filter:blur(.7px);
   }
   .rabbit .rb-hop{display:block;position:relative;transform-origin:50% 100%}
   .rabbit .rb-flip{display:block;transform-origin:50% 100%;transition:transform .18s ease}
   .rabbit[data-dir="left"] .rb-flip{transform:scaleX(-1)}
-  .rabbit img{display:block;width:100%;height:auto;-webkit-user-drag:none;filter:drop-shadow(0 3px 4px rgba(140,95,110,.22))}
+  .rabbit img{display:block;width:100%;height:auto;-webkit-user-drag:none;filter:drop-shadow(0 2px 3px rgba(140,95,110,.2))}
   .rabbit.walking .rb-hop{animation:rb-hop .5s ease-in-out infinite}
   .rabbit:not(.walking) .rb-hop{animation:rb-breathe 3.4s ease-in-out infinite}
   .rabbit.jump .rb-hop{animation:rb-jump .62s cubic-bezier(.3,.7,.4,1)}
