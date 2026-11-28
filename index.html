@@ -556,7 +556,10 @@
 
   function openApp(data, password, remember) {
     DATA = data;
-    if (remember) writeJSON(PW_KEY, password); else localStorage.removeItem(PW_KEY);
+    try {
+      if (remember) localStorage.setItem(PW_KEY, password);
+      else localStorage.removeItem(PW_KEY);
+    } catch (e) {}
     lockScreen.hidden = true;
     app.hidden = false;
     document.getElementById("topSub").textContent =
@@ -579,7 +582,7 @@
     submitLock();
   });
   function submitLock() {
-    var pw = pwInput.value;
+    var pw = pwInput.value.trim();
     if (!pw) { lockMsg.textContent = "비밀번호를 입력해 주세요."; return; }
     unlockBtn.disabled = true;
     unlockBtn.textContent = "확인 중…";
